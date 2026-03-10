@@ -1,0 +1,364 @@
+/* ========== MODERN TAB STYLING ========== */
+
+/* Tab Container */
+.tabs-container {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: var(--spacing-md);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.tabs-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.tabs-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tabs-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.tabs-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Tab Button - Base Styles */
+.tab-btn {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-decoration: none;
+}
+
+/* Tab Button Hover */
+.tab-btn:hover {
+    color: var(--primary-blue);
+    background: var(--hover-color);
+}
+
+/* Tab Button Active */
+.tab-btn.active {
+    color: var(--primary-blue);
+    background: var(--surface-color);
+    box-shadow: inset 0 -3px 0 var(--primary-blue);
+    font-weight: 800;
+}
+
+/* Tab Button Icon */
+.tab-btn i {
+    font-size: var(--font-size-lg);
+    transition: all 0.3s ease;
+}
+
+/* Tab Button Badge */
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 var(--spacing-sm);
+    background: var(--danger-color);
+    color: white;
+    border-radius: 12px;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.tab-btn.active .tab-badge {
+    background: var(--primary-blue);
+    animation: pulse 0.5s ease;
+}
+
+/* Tab Badge Colors */
+.tab-badge.success {
+    background: var(--success-color);
+}
+
+.tab-badge.warning {
+    background: var(--warning-color);
+}
+
+.tab-badge.info {
+    background: var(--secondary-blue);
+}
+
+/* ========== ALTERNATIVE TAB STYLES ========== */
+
+/* Style 1: Pill Buttons */
+.tabs-container.style-pill .tab-btn {
+    background: var(--hover-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.tabs-container.style-pill .tab-btn.active {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.tabs-container.style-pill .tab-btn:hover {
+    border-color: var(--primary-blue);
+    background: var(--hover-color);
+}
+
+/* Style 2: Card Tabs */
+.tabs-container.style-card {
+    border-bottom: none;
+    padding-bottom: 0;
+    gap: var(--spacing-lg);
+}
+
+.tabs-container.style-card .tab-btn {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.tabs-container.style-card .tab-btn.active {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.tabs-container.style-card .tab-btn:hover {
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-md);
+}
+
+/* Style 3: Underline Tabs (Minimal) */
+.tabs-container.style-underline {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tabs-container.style-underline .tab-btn {
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.tabs-container.style-underline .tab-btn:hover {
+    border-bottom-color: var(--primary-hover);
+}
+
+.tabs-container.style-underline .tab-btn.active {
+    background: transparent;
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+    box-shadow: none;
+}
+
+/* Style 4: Gradient Background Tabs */
+.tabs-container.style-gradient {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    border-bottom: none;
+    gap: var(--spacing-sm);
+}
+
+.tabs-container.style-gradient .tab-btn {
+    background: transparent;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.tabs-container.style-gradient .tab-btn.active {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.tabs-container.style-gradient .tab-btn:hover {
+    background: rgba(30, 58, 138, 0.1);
+}
+
+/* Style 5: Full Width Tabs */
+.tabs-container.style-full-width {
+    width: 100%;
+}
+
+.tabs-container.style-full-width .tab-btn {
+    flex: 1;
+    justify-content: center;
+    border-radius: 0;
+    padding: var(--spacing-lg);
+}
+
+.tabs-container.style-full-width .tab-btn.active {
+    border-bottom: 4px solid var(--primary-blue);
+}
+
+/* ========== TAB CONTENT ANIMATIONS ========== */
+
+.tab-content {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ========== RESPONSIVE TABS ========== */
+
+@media (max-width: 768px) {
+    .tabs-container {
+        gap: var(--spacing-sm);
+        padding-bottom: var(--spacing-sm);
+    }
+
+    .tab-btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: var(--font-size-sm);
+    }
+
+    .tab-btn i {
+        font-size: var(--font-size-base);
+    }
+
+    /* Hide text on mobile, show only icons */
+    .tabs-container.mobile-icons-only .tab-btn span:not(:first-child) {
+        display: none;
+    }
+
+    .tabs-container.mobile-icons-only .tab-btn {
+        padding: var(--spacing-md);
+        gap: 0;
+    }
+
+    .tabs-container.style-card .tab-btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .tabs-container {
+        gap: var(--spacing-xs);
+    }
+
+    .tab-btn {
+        padding: var(--spacing-md) var(--spacing-md);
+        font-size: var(--font-size-xs);
+    }
+
+    .tab-badge {
+        min-width: 20px;
+        height: 20px;
+        font-size: 0.65rem;
+        padding: 0 var(--spacing-xs);
+    }
+}
+
+/* ========== DARK MODE SUPPORT ========== */
+
+.dark-mode .tabs-container {
+    border-bottom-color: var(--border-color);
+}
+
+.dark-mode .tab-btn {
+    color: var(--text-secondary);
+}
+
+.dark-mode .tab-btn:hover {
+    background: var(--hover-color);
+}
+
+.dark-mode .tabs-container.style-pill .tab-btn {
+    background: var(--surface-color);
+    border-color: var(--border-color);
+}
+
+.dark-mode .tabs-container.style-card .tab-btn {
+    background: var(--surface-color);
+    border-color: var(--border-color);
+}
+
+.dark-mode .tabs-container.style-gradient {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+}
+
+/* ========== TAB TRANSITIONS ========== */
+
+.tab-btn {
+    transition-property: all;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:active {
+    transform: scale(0.98);
+}
+
+.tab-btn.active i {
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ========== TAB COUNTER/BADGE ========== */
+
+.tab-counter {
+    display: inline-block;
+    margin-left: auto;
+    padding: 2px 8px;
+    background: rgba(30, 58, 138, 0.1);
+    color: var(--primary-blue);
+    border-radius: 12px;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.tab-btn.active .tab-counter {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
